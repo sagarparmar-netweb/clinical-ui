@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/local-api/:path*",
+      "destination": "http://localhost:8082/:path*"
+    },
+    {
+      "source": "/dev-api/:path*",
+      "destination": "https://medical-dev.simplhealthcare.com/:path*"
+    },
+    {
+      "source": "/uat-api/:path*",
+      "destination": "https://medical-staging.simplhealthcare.com/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
