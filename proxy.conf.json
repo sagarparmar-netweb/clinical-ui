@@ -1,0 +1,20 @@
+{
+  "/local-api": {
+    "target": "http://localhost:8082",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/local-api": "" }
+  },
+  "/dev-api": {
+    "target": "https://medical-dev.simplhealthcare.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": { "^/dev-api": "" }
+  },
+  "/uat-api": {
+    "target": "https://medical-staging.simplhealthcare.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": { "^/uat-api": "" }
+  }
+}

@@ -1,0 +1,31 @@
+import { AppEnvironment, EnvironmentKey } from '../models/environment.model';
+
+export const ENVIRONMENTS: Record<EnvironmentKey, AppEnvironment> = {
+  local: {
+    key: 'local',
+    label: 'Local Dev',
+    requiresAuth: false,
+    consumerBase: '/local-api'
+  },
+  dev: {
+    key: 'dev',
+    label: 'Dev',
+    requiresAuth: true,
+    consumerBase: '/dev-api/api/consumer-service',
+    authBase: '/dev-api/api/authentication-service'
+  },
+  uat: {
+    key: 'uat',
+    label: 'UAT',
+    requiresAuth: true,
+    consumerBase: '/uat-api/api/consumer-service',
+    authBase: '/uat-api/api/authentication-service'
+  }
+};
+
+export const CLINICAL_QUERY_PATH = '/api/v1/consumer/aisummary/clinical-query';
+export const CLINICAL_QUERY_DEBUG_PATH = '/api/v1/consumer/aisummary/clinical-query-debug';
+export const LOGIN_PATH = '/api/v1/auth/PROVIDER/sign-in';
+
+export const DEFAULT_SIMPL_ID = 'bbfd3443-98a7-4d87-9a79-9f5edc67c6c8';
+export const DEFAULT_PROFESSIONAL_SIMPL_ID = '70dbb0bf-6d3c-445d-96a1-ac65aed416fb';

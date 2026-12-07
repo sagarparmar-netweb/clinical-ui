@@ -1,0 +1,14 @@
+    .json-label { margin: 16px 0 6px; font-size: 14px; color: #555; }
+    .json-view {
+      background: #1e1e2e; color: #cdd6f4; padding: 16px;
+      border-radius: 10px; font-family: Consolas, 'Fira Code', monospace;
+      font-size: 13px; line-height: 1.6; margin: 0;
+      border: 1px solid #313244;
+      max-height: 320px; overflow: auto;
+      white-space: pre-wrap; word-break: break-all;
+    }
+    .json-key { color: #89b4fa; }
+    .json-string { color: #a6e3a1; }
+    .json-number { color: #fab387; }
+    .json-boolean { color: #cba6f7; }
+    .json-null { color: #f38ba8; font-style: italic; }
