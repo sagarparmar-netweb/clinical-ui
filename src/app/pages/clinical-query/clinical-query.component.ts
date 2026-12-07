@@ -77,6 +77,8 @@ import { AuthService } from '../../core/services/auth.service';
         <section class="debug">
           <div class="debug-header">
             <h3>Generated Payload</h3>
+            <h5> POST: ai_summary_service_url /api/v1/clinical-data-query </h5>
+            <p> This is the payload that will be sent to the above clinical query endpoint. </p>
             <button (click)="copyDebugResponse()">
               {{ debugCopied() ? 'Copied' : 'Copy Payload' }}
             </button>
