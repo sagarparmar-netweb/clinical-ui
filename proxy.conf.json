@@ -3,19 +3,49 @@
     "target": "http://localhost:8082",
     "secure": false,
     "changeOrigin": true,
-    "pathRewrite": { "^/local-api": "" }
+    "pathRewrite": {
+      "^/local-api": ""
+    }
+  },
+  "/local-ai": {
+    "target": "http://127.0.0.1:5000",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/local-ai": ""
+    }
   },
   "/dev-api": {
     "target": "https://medical-dev.simplhealthcare.com",
     "secure": true,
     "changeOrigin": true,
-    "pathRewrite": { "^/dev-api": "" }
+    "pathRewrite": {
+      "^/dev-api": ""
+    }
+  },
+  "/dev-ai": {
+    "target": "https://medical-dev.simplhealthcare.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/dev-ai": ""
+    }
   },
   "/uat-api": {
     "target": "https://medical-staging.simplhealthcare.com",
     "secure": true,
     "changeOrigin": true,
-    "pathRewrite": { "^/uat-api": "" }
+    "pathRewrite": {
+      "^/uat-api": ""
+    }
+  },
+  "/uat-ai": {
+    "target": "https://medical-staging.simplhealthcare.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/uat-ai": ""
+    }
   },
   "/prod-api": {
     "target": "https://medical.simplhealthcare.com",

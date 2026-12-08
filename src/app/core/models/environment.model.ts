@@ -8,6 +8,7 @@ export interface AppEnvironment {
   consumerBase: string;
   /** Base for the authentication service (login) */
   authBase?: string;
+  aiSummaryBase: string;
 }
 
 export interface ClinicalQueryRequest {
