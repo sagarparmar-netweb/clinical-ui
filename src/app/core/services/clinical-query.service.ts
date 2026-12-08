@@ -3,7 +3,8 @@ import {
   CLINICAL_QUERY_PATH,
   CLINICAL_QUERY_DEBUG_PATH,
   CLINICAL_DATA_QUERY_PATH,
-  MEDGAMMA_PAYLOAD_PATH
+  MEDGAMMA_PAYLOAD_PATH,
+  HF_MEDGAMMA_PROXY_PATH
 } from '../config/environments';
 import { ClinicalQueryRequest } from '../models/environment.model';
 import { EnvironmentService } from './environment.service';
@@ -210,5 +211,87 @@ export class ClinicalQueryService {
     } finally {
       console.groupEnd();
     }
+  }
+
+  async sendToHuggingFace(
+    payload: Record<string, unknown>,
+    token: string,
+    onChunk?: (text: string) => void
+  ): Promise<unknown> {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (token.trim()) {
+      headers['Authorization'] = `Bearer ${token.trim()}`;
+    }
+
+    const response = await fetch(HF_MEDGAMMA_PROXY_PATH, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`Hugging Face request failed with status ${response.status}: ${text}`);
+    }
+
+    if (payload['stream'] !== true || !response.body || !onChunk) {
+      const text = await response.text();
+      try {
+        return JSON.parse(text);
+      } catch {
+        return text;
+      }
+    }
+
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = '';
+    let full = '';
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+
+      buffer += value.replace(/\r\n/g, '\n');
+      const events = buffer.split('\n\n');
+      buffer = events.pop() ?? '';
+
+      for (const event of events) {
+        const delta = this.extractDelta(event);
+        if (delta) {
+          full += delta;
+          onChunk(delta);
+        }
+      }
+    }
+
+    const tail = this.extractDelta(buffer);
+    if (tail) {
+      full += tail;
+      onChunk(tail);
+    }
+
+    return full;
+  }
+
+  private extractDelta(event: string): string {
+    let text = '';
+
+    for (const line of event.split('\n')) {
+      if (!line.startsWith('data:')) continue;
+
+      const data = line.slice(5).trim();
+      if (!data || data === '[DONE]') continue;
+
+      try {
+        const chunk = JSON.parse(data) as {
+          choices?: { delta?: { content?: string } }[];
+        };
+        text += chunk.choices?.[0]?.delta?.content ?? '';
+      } catch {
+        // Ignore incomplete JSON fragments
+      }
+    }
+
+    return text;
   }
 }

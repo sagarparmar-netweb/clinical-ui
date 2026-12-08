@@ -1,15 +1,52 @@
 /* You can add global styles to this file, and also import other style files */
-    .json-label { margin: 16px 0 6px; font-size: 14px; color: #555; }
-    .json-view {
-      background: #1e1e2e; color: #cdd6f4; padding: 16px;
-      border-radius: 10px; font-family: Consolas, 'Fira Code', monospace;
-      font-size: 13px; line-height: 1.6; margin: 0;
-      border: 1px solid #313244;
-      max-height: 320px; overflow: auto;
-      white-space: pre-wrap; word-break: break-all;
-    }
-    .json-key { color: #89b4fa; }
-    .json-string { color: #a6e3a1; }
-    .json-number { color: #fab387; }
-    .json-boolean { color: #cba6f7; }
-    .json-null { color: #f38ba8; font-style: italic; }
+.json-label {
+  margin: 16px 0 6px;
+  font-size: 14px;
+  color: #555;
+}
+
+.json-view {
+  background: #1e1e2e; color: #cdd6f4; padding: 16px;
+  border-radius: 10px; font-family: Consolas, 'Fira Code', monospace;
+  font-size: 13px; line-height: 1.6; margin: 0;
+  border: 1px solid #313244;
+  white-space: pre-wrap; word-break: break-all;
+}
+.response-text {
+  background: #fafafa; border: 1px solid #ddd; border-radius: 8px;
+  padding: 16px; white-space: pre-wrap; font-size: 14px; line-height: 1.6;
+}
+
+.json-key {
+  color: #89b4fa;
+}
+
+.json-string {
+  color: #a6e3a1;
+}
+
+.json-number {
+  color: #fab387;
+}
+
+.json-boolean {
+  color: #cba6f7;
+}
+
+.json-null {
+  color: #f38ba8;
+  font-style: italic;
+}
+
+.token-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.checkbox-label {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}

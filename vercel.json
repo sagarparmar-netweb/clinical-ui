@@ -19,6 +19,10 @@
     {
       "source": "/(.*)",
       "destination": "/index.html"
+    },
+    {
+      "source": "/hf-medgamma/(.*)",
+      "destination": "https://6ad2a15070f3d1e682ea1dbf.endpoints.huggingface.cloud/$1"
     }
   ]
 }

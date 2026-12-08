@@ -43,3 +43,5 @@ export const MEDGAMMA_PAYLOAD_PATH = '/api/v1/clinical-data-query/payload';
 
 export const DEFAULT_SIMPL_ID = 'bbfd3443-98a7-4d87-9a79-9f5edc67c6c8';
 export const DEFAULT_PROFESSIONAL_SIMPL_ID = '70dbb0bf-6d3c-445d-96a1-ac65aed416fb';
+export const HF_MEDGAMMA_PROXY_PATH = '/hf-medgamma/v1/chat/completions';
+export const HF_TOKEN = '<hardcoded>';

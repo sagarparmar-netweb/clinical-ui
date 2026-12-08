@@ -54,5 +54,13 @@
     "pathRewrite": {
       "^/prod-api": ""
     }
+  },
+  "/hf-medgamma": {
+    "target": "https://6ad2a15070f3d1e682ea1dbf.endpoints.huggingface.cloud",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/hf-medgamma": ""
+    }
   }
 }
