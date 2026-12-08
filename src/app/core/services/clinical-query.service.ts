@@ -2,7 +2,8 @@ import { Injectable, inject } from '@angular/core';
 import {
   CLINICAL_QUERY_PATH,
   CLINICAL_QUERY_DEBUG_PATH,
-  CLINICAL_DATA_QUERY_PATH
+  CLINICAL_DATA_QUERY_PATH,
+  MEDGAMMA_PAYLOAD_PATH
 } from '../config/environments';
 import { ClinicalQueryRequest } from '../models/environment.model';
 import { EnvironmentService } from './environment.service';
@@ -129,6 +130,44 @@ export class ClinicalQueryService {
     }
 
     return response.json();
+  }
+
+  async generateMedgammaPayload(payload: unknown): Promise<unknown> {
+    const env = this.envService.environment();
+    if (!env) {
+      throw new Error('No environment selected');
+    }
+
+    const url = `${env.aiSummaryBase}${MEDGAMMA_PAYLOAD_PATH}`;
+
+    console.group('[MedGamma Payload]');
+    console.log('Environment:', env.label);
+    console.log('URL:', url);
+    console.log('Request body:', payload);
+
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const text = await response.text();
+      console.log('Status:', response.status, response.statusText);
+      console.log('Response body:', text);
+
+      if (!response.ok) {
+        throw new Error(`MedGamma request failed with status ${response.status}: ${text}`);
+      }
+
+      try {
+        return JSON.parse(text);
+      } catch {
+        return text;
+      }
+    } finally {
+      console.groupEnd();
+    }
   }
 
   async sendPayload(payload: unknown): Promise<unknown> {

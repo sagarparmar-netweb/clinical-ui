@@ -38,6 +38,7 @@ export const CLINICAL_QUERY_PATH = '/api/v1/consumer/aisummary/clinical-query';
 export const CLINICAL_QUERY_DEBUG_PATH = '/api/v1/consumer/aisummary/clinical-query-debug';
 export const LOGIN_PATH = '/api/v1/auth/PROVIDER/sign-in';
 export const CLINICAL_DATA_QUERY_PATH = '/api/v1/clinical-data-query';
+export const MEDGAMMA_PAYLOAD_PATH = '/api/v1/clinical-data-query/payload';
 
 
 export const DEFAULT_SIMPL_ID = 'bbfd3443-98a7-4d87-9a79-9f5edc67c6c8';

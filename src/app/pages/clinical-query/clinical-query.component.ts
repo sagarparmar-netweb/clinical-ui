@@ -85,6 +85,9 @@ import { AuthService } from '../../core/services/auth.service';
             <button (click)="sendGeneratedPayload()" [disabled]="payloadLoading()">
               {{ payloadLoading() ? 'Sending...' : 'Send Payload' }}
             </button>
+            <button (click)="generateMedgamma()" [disabled]="medgammaLoading()">
+              {{ medgammaLoading() ? 'Generating...' : 'Generate MedGamma Payload' }}
+            </button>
           </div>
 
           <h4 class="json-label">Payload</h4>
@@ -97,6 +100,15 @@ import { AuthService } from '../../core/services/auth.service';
           @if (payloadResult()) {
             <h4 class="json-label">Payload Response</h4>
             <pre class="json-view" [innerHTML]="highlightJson(payloadResult())"></pre>
+          }
+
+          @if (medgammaError()) {
+            <p class="error">{{ medgammaError() }}</p>
+          }
+
+          @if (medgammaResult()) {
+            <h4 class="json-label">MedGamma Payload Response</h4>
+            <pre class="json-view" [innerHTML]="highlightJson(medgammaResult())"></pre>
           }
         </section>
       }
@@ -167,6 +179,10 @@ export class ClinicalQueryComponent {
   readonly payloadError = signal<string | null>(null);
   readonly payloadResult = signal('');
 
+  readonly medgammaLoading = signal(false);
+  readonly medgammaError = signal<string | null>(null);
+  readonly medgammaResult = signal('');
+
   readonly showBody = signal(false);
   readonly copied = signal(false);
 
@@ -198,6 +214,8 @@ export class ClinicalQueryComponent {
     this.debugResponse.set('');
     this.payloadResult.set('');
     this.payloadError.set(null);
+    this.medgammaResult.set('');
+    this.medgammaError.set(null);
 
     try {
       const result = await this.queryService.debugQuery(
@@ -240,6 +258,29 @@ export class ClinicalQueryComponent {
       this.payloadError.set((err as Error).message);
     } finally {
       this.payloadLoading.set(false);
+    }
+  }
+
+  async generateMedgamma(): Promise<void> {
+    this.medgammaLoading.set(true);
+    this.medgammaError.set(null);
+    this.medgammaResult.set('');
+
+    try {
+      const payload = this.generatedPayload
+        ?? this.queryService.buildRequestBody(
+          this.simplId.trim(),
+          this.professionalSimplId.trim(),
+          this.prompt.trim()
+        );
+      const result = await this.queryService.generateMedgammaPayload(payload);
+      this.medgammaResult.set(
+        typeof result === 'string' ? result : JSON.stringify(result, null, 2)
+      );
+    } catch (err) {
+      this.medgammaError.set((err as Error).message);
+    } finally {
+      this.medgammaLoading.set(false);
     }
   }
 
