@@ -13,6 +13,10 @@
       "destination": "https://medical-staging.simplhealthcare.com/:path*"
     },
     {
+      "source": "/prod-api/:path*",
+      "destination": "https://medical.simplhealthcare.com/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

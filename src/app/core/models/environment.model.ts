@@ -1,4 +1,4 @@
-export type EnvironmentKey = 'local' | 'dev' | 'uat';
+export type EnvironmentKey = 'local' | 'dev' | 'uat' | 'prod';
 
 export interface AppEnvironment {
   key: EnvironmentKey;

@@ -3,7 +3,7 @@ import { AppEnvironment, EnvironmentKey } from '../models/environment.model';
 export const ENVIRONMENTS: Record<EnvironmentKey, AppEnvironment> = {
   local: {
     key: 'local',
-    label: 'Local Dev',
+    label: 'Local',
     requiresAuth: false,
     consumerBase: '/local-api'
   },
@@ -20,6 +20,13 @@ export const ENVIRONMENTS: Record<EnvironmentKey, AppEnvironment> = {
     requiresAuth: true,
     consumerBase: '/uat-api/api/consumer-service',
     authBase: '/uat-api/api/authentication-service'
+  },
+  prod: {
+    key: 'prod',
+    label: 'Production',
+    requiresAuth: true,
+    consumerBase: '/prod-api/api/consumer-service',
+    authBase: '/prod-api/api/authentication-service'
   }
 };
 

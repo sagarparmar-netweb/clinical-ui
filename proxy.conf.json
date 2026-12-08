@@ -16,5 +16,13 @@
     "secure": true,
     "changeOrigin": true,
     "pathRewrite": { "^/uat-api": "" }
+  },
+  "/prod-api": {
+    "target": "https://medical.simplhealthcare.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/prod-api": ""
+    }
   }
 }
